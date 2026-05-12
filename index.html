@@ -2,11 +2,10 @@
 <html lang="ar" dir="rtl">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NAS Executive Dashboard</title>
+<title>NAS Infrastructure Dashboard</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -23,299 +22,449 @@ font-family:'Cairo',sans-serif;
 }
 
 body{
-background:#edf4ff;
+background:
+radial-gradient(circle at top right,#1e3a8a 0%,transparent 25%),
+radial-gradient(circle at bottom left,#2563eb 0%,transparent 25%),
+linear-gradient(180deg,#edf4ff,#e8f0ff);
+
 padding:20px;
-color:#111827;
+color:#0f172a;
+overflow-x:hidden;
+min-height:100vh;
 }
 
 #dashboard{
-max-width:1700px;
+max-width:1800px;
 margin:auto;
 }
 
 .main-header{
-background:linear-gradient(135deg,#021437,#0b2f7a);
-padding:45px;
+position:relative;
+
+background:
+linear-gradient(135deg,#020617,#0b1f4d,#1d4ed8);
+
+padding:50px 30px;
 border-radius:30px;
+overflow:hidden;
 margin-bottom:25px;
-box-shadow:0 20px 50px rgba(0,0,0,.12);
+
+box-shadow:
+0 25px 60px rgba(0,0,0,.25),
+inset 0 1px 0 rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.08);
 }
 
-.main-header-content{
+.main-header::before{
+content:'';
+position:absolute;
+width:400px;
+height:400px;
+background:rgba(255,255,255,.05);
+border-radius:50%;
+top:-180px;
+left:-150px;
+}
+
+.main-header::after{
+content:'';
+position:absolute;
+width:300px;
+height:300px;
+background:rgba(255,255,255,.04);
+border-radius:50%;
+bottom:-120px;
+right:-80px;
+}
+
+.header-content{
+position:relative;
+z-index:2;
 display:flex;
 justify-content:space-between;
 align-items:center;
+gap:30px;
+flex-wrap:wrap;
 }
 
-.logo{
-font-size:65px;
+.brand-side{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.nas-logo{
+font-size:clamp(50px,8vw,90px);
 font-weight:900;
-color:#d9a84d;
 line-height:1;
+letter-spacing:6px;
+
+background:
+linear-gradient(135deg,#fbbf24,#f59e0b,#fde68a);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:0 8px 25px rgba(0,0,0,.25);
 }
 
-.logo span{
-display:block;
-font-size:15px;
-margin-top:12px;
+.brand-sub{
+font-size:clamp(16px,2.5vw,20px);
+font-weight:800;
 color:#dbeafe;
 }
 
-.header-title{
+.header-center{
 flex:1;
 text-align:center;
 }
 
-.header-title h1{
-font-size:48px;
+.header-center h1{
+font-size:clamp(28px,5vw,48px);
 font-weight:900;
 color:#fff;
+line-height:1.3;
 margin-bottom:10px;
 }
 
-.header-title p{
-font-size:20px;
+.header-center p{
+font-size:clamp(14px,2.2vw,16px);
 font-weight:700;
-color:#bfdbfe;
+color:#c7d2fe;
 }
 
-.stats{
+.top-stats{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-margin-bottom:25px;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+margin-top:30px;
+position:relative;
+z-index:2;
 }
 
-.stat-card{
-background:#fff;
-padding:28px;
+.top-card{
+position:relative;
+
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,255,255,.08);
+
 border-radius:24px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-box-shadow:0 10px 30px rgba(0,0,0,.06);
+padding:24px;
+
+overflow:hidden;
+text-align:center;
+
+box-shadow:
+0 12px 30px rgba(0,0,0,.14),
+inset 0 1px 0 rgba(255,255,255,.08);
+
+transition:.35s;
 }
 
-.stat-info h2{
-font-size:42px;
-font-weight:900;
-color:#0b2f7a;
+.top-card::before{
+content:'';
+position:absolute;
+width:120px;
+height:120px;
+background:rgba(255,255,255,.05);
+border-radius:50%;
+top:-50px;
+left:-40px;
 }
 
-.stat-info p{
-font-size:15px;
-font-weight:700;
-color:#64748b;
-}
-
-.stat-icon{
-width:72px;
-height:72px;
+.top-icon{
+width:64px;
+height:64px;
 border-radius:20px;
-background:linear-gradient(135deg,#2563eb,#38bdf8);
+
 display:flex;
 align-items:center;
 justify-content:center;
-font-size:30px;
+
+font-size:28px;
+
+margin:auto auto 16px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+
+.top-icon.blue{
+background:linear-gradient(135deg,#2563eb,#38bdf8);
+}
+
+.top-icon.green{
+background:linear-gradient(135deg,#16a34a,#4ade80);
+}
+
+.top-icon.gold{
+background:linear-gradient(135deg,#f59e0b,#facc15);
+}
+
+.top-icon.red{
+background:linear-gradient(135deg,#dc2626,#f87171);
+}
+
+.top-card h2{
+font-size:clamp(32px,6vw,40px);
+font-weight:900;
 color:#fff;
+margin-bottom:6px;
+}
+
+.top-card p{
+font-size:14px;
+font-weight:800;
+color:#f8fafc;
+margin-bottom:4px;
+}
+
+.top-card span{
+font-size:12px;
+font-weight:700;
+color:#bfdbfe;
+letter-spacing:.5px;
 }
 
 .projects{
 display:grid;
-gap:30px;
+gap:25px;
 }
 
 .project-page{
-background:#fff;
-border-radius:30px;
-padding:40px;
-box-shadow:0 15px 40px rgba(0,0,0,.08);
+background:rgba(255,255,255,.88);
+
+backdrop-filter:blur(10px);
+
+border-radius:28px;
+padding:30px;
+
+box-shadow:
+0 18px 40px rgba(0,0,0,.08),
+0 2px 8px rgba(255,255,255,.4) inset;
+
+border:1px solid rgba(255,255,255,.7);
+
+position:relative;
+overflow:hidden;
 }
 
-.project-top{
+.project-header{
 display:flex;
 justify-content:space-between;
 align-items:center;
-margin-bottom:35px;
-padding-bottom:20px;
-border-bottom:3px solid #dbeafe;
+margin-bottom:25px;
+gap:15px;
+flex-wrap:wrap;
 }
 
 .project-title{
-background:linear-gradient(135deg,#0b2f7a,#2563eb);
+background:
+linear-gradient(135deg,#0b1f4d,#2563eb);
+
 color:#fff;
-padding:16px 40px;
-border-radius:60px;
-font-size:30px;
+padding:12px 28px;
+border-radius:50px;
+
+font-size:clamp(20px,3vw,24px);
 font-weight:900;
 }
 
-.project-date{
+.project-tag{
+background:
+linear-gradient(135deg,#dcfce7,#ecfdf5);
+
+color:#15803d;
+
+padding:10px 20px;
+
+border-radius:16px;
+
+font-size:13px;
+font-weight:900;
+}
+
+.project-progress-center{
+text-align:center;
+margin-bottom:25px;
+
+padding:25px;
+
+background:
+linear-gradient(
+135deg,
+rgba(37,99,235,.03),
+rgba(22,163,74,.03)
+);
+
+border-radius:20px;
+}
+
+.progress-display{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:12px;
+}
+
+.progress-circle{
+position:relative;
+width:140px;
+height:140px;
+}
+
+.progress-number{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:42px;
+font-weight:900;
+color:#0f172a;
+}
+
+.progress-label{
 font-size:16px;
-font-weight:800;
+font-weight:700;
 color:#475569;
 }
 
-.project-layout{
-display:grid;
-grid-template-columns:2fr .8fr;
-gap:30px;
-align-items:center;
+.table-wrapper{
+border-radius:22px;
+overflow:auto;
+box-shadow:0 12px 30px rgba(0,0,0,.06);
+margin-bottom:20px;
 }
 
 table{
 width:100%;
+min-width:700px;
 border-collapse:collapse;
-overflow:hidden;
-border-radius:22px;
-box-shadow:0 10px 30px rgba(0,0,0,.08);
+background:#fff;
 }
 
 thead{
-background:linear-gradient(135deg,#021437,#2563eb);
+background:
+linear-gradient(135deg,#020617,#2563eb);
+
 color:#fff;
 }
 
 th{
-padding:20px;
-font-size:16px;
+padding:16px 12px;
+font-size:14px;
 font-weight:900;
+text-align:center;
+}
+
+td{
+padding:14px 12px;
+text-align:center;
+font-size:13px;
+font-weight:700;
+border-bottom:1px solid #edf2ff;
 }
 
 tbody tr:nth-child(even){
 background:#f8fbff;
 }
 
-tbody tr:hover{
-background:#eef6ff;
-}
-
-td{
-padding:18px;
-text-align:center;
-font-size:15px;
-font-weight:700;
-border-bottom:1px solid #e2e8f0;
-}
-
-input{
-width:120px;
-padding:12px;
-border-radius:12px;
-border:1px solid #cbd5e1;
-font-size:15px;
-font-weight:800;
-text-align:center;
-background:#fff;
-}
-
 .progress-bar{
 width:100%;
-height:15px;
-background:#e5e7eb;
+height:10px;
+background:#e2e8f0;
 border-radius:50px;
 overflow:hidden;
-margin-bottom:8px;
+margin:6px auto;
 }
 
 .progress-fill{
 height:100%;
-background:linear-gradient(90deg,#16a34a,#4ade80);
+background:
+linear-gradient(90deg,#16a34a,#4ade80);
+
 border-radius:50px;
 }
 
-.chart-side{
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-gap:25px;
-}
-
-.chart-wrapper{
-width:280px;
-height:280px;
-position:relative;
-}
-
-.chart-text{
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-text-align:center;
-}
-
-.chart-text h2{
-font-size:64px;
+.status{
+font-size:12px;
 font-weight:900;
-color:#071b46;
+margin-top:4px;
 }
 
-.chart-text p{
-font-size:18px;
-font-weight:700;
-color:#64748b;
+.status.done{
+color:#2563eb;
 }
 
-.project-status{
-width:100%;
-background:#f8fbff;
-padding:20px;
-border-radius:20px;
-text-align:center;
-border:2px dashed #bfdbfe;
-}
-
-.project-status h4{
-font-size:15px;
-color:#64748b;
-margin-bottom:10px;
-}
-
-.project-status p{
-font-size:22px;
-font-weight:900;
+.status.progress{
 color:#16a34a;
+}
+
+.project-running{
+background:
+linear-gradient(135deg,#dcfce7,#ecfdf5);
+
+color:#15803d;
+
+padding:12px 20px;
+
+border-radius:16px;
+
+font-size:14px;
+font-weight:900;
+
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:15px;
 }
 
 .export-btn{
 position:fixed;
-bottom:25px;
-left:25px;
-background:linear-gradient(135deg,#021437,#2563eb,#38bdf8);
+
+bottom:20px;
+left:20px;
+right:20px;
+
+max-width:400px;
+
+margin:0 auto;
+
+background:
+linear-gradient(135deg,#020617,#1d4ed8,#38bdf8);
+
 color:#fff;
+
 border:none;
-padding:18px 32px;
-border-radius:18px;
-font-size:18px;
+
+padding:16px 28px;
+
+border-radius:20px;
+
+font-size:16px;
 font-weight:900;
+
 cursor:pointer;
-box-shadow:0 10px 30px rgba(37,99,235,.28);
+
 z-index:999;
 }
 
-.export-btn:hover{
-transform:translateY(-3px);
+.loading{
+display:inline-block;
+width:20px;
+height:20px;
+border:3px solid rgba(255,255,255,.3);
+border-radius:50%;
+border-top-color:#fff;
+animation:spin 1s ease-in-out infinite;
 }
 
-@media(max-width:1000px){
-
-.project-layout{
-grid-template-columns:1fr;
+@keyframes spin{
+to{
+transform:rotate(360deg);
 }
-
-.main-header-content{
-flex-direction:column;
-gap:20px;
-text-align:center;
-}
-
-.chart-wrapper{
-width:220px;
-height:220px;
-}
-
 }
 
 </style>
@@ -328,54 +477,57 @@ height:220px;
 
 <div class="main-header">
 
-<div class="main-header-content">
+<div class="header-content">
 
-<div class="logo">
-NAS
-<span>شركة ناس للاستشارات والأعمال الهندسية</span>
+<div class="brand-side">
+<div class="nas-logo">NAS</div>
+<div class="brand-sub">
+للاستشارات والأعمال الهندسية
+</div>
 </div>
 
-<div class="header-title">
-<h1>لوحة متابعة مشاريع البنية التحتية</h1>
-<p>Executive Infrastructure Progress Report</p>
+<div class="header-center">
+<h1>
+متابعة مشاريع البنية التحتية - شركة ناس
+</h1>
+
+<p>
+Infrastructure Projects Monitoring Executive Dashboard
+</p>
 </div>
 
 </div>
 
-</div>
+<div class="top-stats">
 
-<div class="stats">
-
-<div class="stat-card">
-<div class="stat-info">
-<h2>4</h2>
+<div class="top-card">
+<div class="top-icon blue">📁</div>
+<h2 id="projectsCount">0</h2>
 <p>إجمالي المشاريع</p>
-</div>
-<div class="stat-icon">📋</div>
+<span>Infrastructure Projects</span>
 </div>
 
-<div class="stat-card">
-<div class="stat-info">
-<h2 id="avgProgress">75%</h2>
+<div class="top-card">
+<div class="top-icon green">📈</div>
+<h2 id="avgProgress">0%</h2>
 <p>متوسط الإنجاز</p>
-</div>
-<div class="stat-icon">📈</div>
-</div>
-
-<div class="stat-card">
-<div class="stat-info">
-<h2>32</h2>
-<p>إجمالي البنود</p>
-</div>
-<div class="stat-icon">📦</div>
+<span>Overall Progress</span>
 </div>
 
-<div class="stat-card">
-<div class="stat-info">
-<h2>4</h2>
-<p>المشاريع النشطة</p>
+<div class="top-card">
+<div class="top-icon gold">⚡</div>
+<h2>LIVE</h2>
+<p>تحديث يدوي</p>
+<span>Refresh To Update</span>
 </div>
-<div class="stat-icon">✔</div>
+
+<div class="top-card">
+<div class="top-icon red">🏗️</div>
+<h2>NAS</h2>
+<p>إدارة المشروعات</p>
+<span>Engineering Management</span>
+</div>
+
 </div>
 
 </div>
@@ -385,56 +537,80 @@ NAS
 </div>
 
 <button class="export-btn" onclick="exportImage()">
-📸 استخراج صورة التقرير
+📸 تصدير التقرير
 </button>
 
 <script>
 
-const projects = [
-{id:'62',progress:70},
-{id:'140',progress:82},
-{id:'180',progress:58},
-{id:'179',progress:91}
-];
+const API_URL =
+"https://opensheet.elk.sh/1VMA-QZ5vIyAUYjLLHUsmnh_VHS3jTdYM-o7FugMUmvE/1";
 
-const items = [
-'أعمال الحفر والتكسير',
-'أعمال لحامات مواسير HDPE',
-'أعمال تركيب مواسير صرف صحي',
-'أعمال تركيب مواسير صرف مطر',
-'مناهيل صرف صحي',
-'غرف تفتيش',
-'مناهيل صرف مطر',
-'كاتشات صرف مطر'
-];
+const container =
+document.getElementById("projectsContainer");
 
-const container = document.getElementById('projectsContainer');
+let progressCharts = {};
 
-const charts = {};
+async function loadData(){
 
-projects.forEach(project=>{
+try{
 
-let rows='';
+const res = await fetch(API_URL);
 
-items.forEach((item,index)=>{
+const data = await res.json();
 
-let total=index>=4?150:5000;
-let completed=Math.floor(total*(project.progress/100));
-let percent=Math.floor((completed/total)*100);
+let grouped = {};
+
+data.forEach(row=>{
+
+if(!grouped[row.project]){
+grouped[row.project] = [];
+}
+
+grouped[row.project].push(row);
+
+});
+
+container.innerHTML = "";
+
+let overallTotal = 0;
+let overallProjects = 0;
+
+Object.keys(grouped).forEach(pid=>{
+
+let rows = "";
+let totalPercent = 0;
+
+grouped[pid].forEach(r=>{
+
+let total = Number(r.total);
+let completed = Number(r.completed);
+
+let percent =
+total
+? Math.min(Math.floor((completed/total)*100),100)
+: 0;
+
+totalPercent += percent;
+
+let statusText =
+percent >= 100
+? "تم الانتهاء"
+: "قيد التنفيذ";
+
+let statusClass =
+percent >= 100
+? "done"
+: "progress";
 
 rows += `
 
 <tr>
 
-<td>${item}</td>
+<td>${r.item}</td>
 
-<td>
-<input type="number" value="${total}" class="total" oninput="updateProject(this)">
-</td>
+<td>${total.toLocaleString()}</td>
 
-<td>
-<input type="number" value="${completed}" class="completed" oninput="updateProject(this)">
-</td>
+<td>${completed.toLocaleString()}</td>
 
 <td>
 
@@ -442,7 +618,18 @@ rows += `
 <div class="progress-fill" style="width:${percent}%"></div>
 </div>
 
-<span>${percent}%</span>
+<div style="
+font-weight:900;
+font-size:14px;
+margin:4px 0;
+color:#0f172a;
+">
+${percent}%
+</div>
+
+<div class="status ${statusClass}">
+${statusText}
+</div>
 
 </td>
 
@@ -452,46 +639,64 @@ rows += `
 
 });
 
+let avg =
+Math.floor(totalPercent / grouped[pid].length);
+
+overallTotal += avg;
+overallProjects++;
+
 container.innerHTML += `
 
 <div class="project-page">
 
-<div class="project-top">
+<div class="project-header">
 
 <div class="project-title">
-مشروع ${project.id}
+مشروع ${pid}
 </div>
 
-<div class="project-date">
-آخر تحديث :
-<input 
-type="date"
-value="${new Date().toISOString().split('T')[0]}"
-style="
-padding:10px;
-border-radius:10px;
-border:1px solid #cbd5e1;
-font-weight:800;
-margin-right:10px;
-"
->
+<div class="project-tag">
+🟢 مشروع نشط
 </div>
 
 </div>
 
-<div class="project-layout">
+<div class="project-progress-center">
 
-<div>
+<div class="progress-display">
+
+<div class="progress-circle">
+
+<canvas id="progressChart${pid}">
+</canvas>
+
+<div class="progress-number">
+${avg}%
+</div>
+
+</div>
+
+<div class="progress-label">
+نسبة إنجاز المشروع
+</div>
+
+</div>
+
+</div>
+
+<div class="table-wrapper">
 
 <table>
 
 <thead>
 
 <tr>
+
 <th>البند</th>
-<th>الكمية الإجمالية</th>
-<th>الكمية المنفذة</th>
-<th>نسبة الإنجاز</th>
+<th>الإجمالي</th>
+<th>المنفذ</th>
+<th>النسبة</th>
+
 </tr>
 
 </thead>
@@ -506,54 +711,46 @@ ${rows}
 
 </div>
 
-<div class="chart-side">
-
-<div class="chart-wrapper">
-
-<canvas id="chart${project.id}"></canvas>
-
-<div class="chart-text">
-<h2 class="chart-number">${project.progress}%</h2>
-<p>نسبة الإنجاز</p>
-</div>
-
-</div>
-
-<div class="project-status">
-
-<h4>حالة المشروع</h4>
-
-<p>جاري التنفيذ</p>
-
-</div>
-
-</div>
-
+<div class="project-running">
+🏗️ المشروع قيد التنفيذ
 </div>
 
 </div>
 
 `;
 
-});
+setTimeout(()=>{
 
-projects.forEach(project=>{
+const ctx =
+document.getElementById(
+`progressChart${pid}`
+);
 
-charts[project.id]=new Chart(document.getElementById(`chart${project.id}`),{
+if(ctx){
+
+new Chart(ctx,{
 
 type:'doughnut',
 
 data:{
 datasets:[{
-data:[project.progress,100-project.progress],
-backgroundColor:['#16a34a','#e5e7eb'],
-borderWidth:0
+data:[avg,100-avg],
+
+backgroundColor:[
+'#16a34a',
+'#e2e8f0'
+],
+
+borderWidth:8,
+borderColor:'#fff'
 }]
 },
 
 options:{
 responsive:true,
-cutout:'82%',
+maintainAspectRatio:true,
+cutout:'75%',
+
 plugins:{
 legend:{
 display:false
@@ -563,81 +760,75 @@ display:false
 
 });
 
-});
+}
 
-function updateProject(el){
-
-const card = el.closest('.project-page');
-
-const rows = card.querySelectorAll('tbody tr');
-
-let totalPercent = 0;
-
-rows.forEach(row=>{
-
-const total = parseFloat(row.querySelector('.total').value)||0;
-
-const completed = parseFloat(row.querySelector('.completed').value)||0;
-
-const percent = total > 0 ? Math.min((completed/total)*100,100) : 0;
-
-row.querySelector('.progress-fill').style.width = percent + '%';
-
-row.querySelector('span').innerText = Math.floor(percent) + '%';
-
-totalPercent += percent;
+},200);
 
 });
 
-const avg = Math.floor(totalPercent / rows.length);
+const overallAvg =
+overallProjects
+? Math.floor(overallTotal / overallProjects)
+: 0;
 
-card.querySelector('.chart-number').innerText = avg + '%';
+document.getElementById(
+"avgProgress"
+).innerText =
+overallAvg + "%";
 
-const canvasId = card.querySelector('canvas').id.replace('chart','');
-
-charts[canvasId].data.datasets[0].data = [avg,100-avg];
-
-charts[canvasId].update();
-
-updateOverallAverage();
+document.getElementById(
+"projectsCount"
+).innerText =
+overallProjects;
 
 }
 
-function updateOverallAverage(){
+catch(error){
 
-const nums=document.querySelectorAll('.chart-number');
+console.error(error);
 
-let total=0;
-
-nums.forEach(n=>{
-total += parseInt(n.innerText);
-});
-
-const avg=Math.floor(total/nums.length);
-
-document.getElementById('avgProgress').innerText=avg+'%';
+container.innerHTML = `
+<div style="
+text-align:center;
+padding:60px;
+color:#ef4444;
+">
+<h3>
+خطأ في تحميل البيانات
+</h3>
+</div>
+`;
 
 }
+
+}
+
+loadData();
 
 async function exportImage(){
 
-const btn = document.querySelector('.export-btn');
+const btn =
+document.querySelector('.export-btn');
 
 btn.style.display='none';
 
-const dashboard = document.getElementById('dashboard');
-
-const canvas = await html2canvas(dashboard,{
-scale:3,
-useCORS:true,
+const canvas =
+await html2canvas(
+document.getElementById('dashboard'),
+{
+scale:2,
 backgroundColor:'#edf4ff'
-});
+}
+);
 
-const link = document.createElement('a');
+const link =
+document.createElement('a');
 
-link.download = 'NAS-Executive-Report.png';
+link.download =
+'NAS_Executive_Report.png';
 
-link.href = canvas.toDataURL('image/png');
+link.href =
+canvas.toDataURL('image/png');
 
 link.click();
 
@@ -648,5 +839,4 @@ btn.style.display='block';
 </script>
 
 </body>
-
 </html>
